@@ -4,251 +4,308 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Feminino: Carregar. Sustentar. Permanecer.</title>
-    <meta name="description" content="Exposição fotográfica virtual organizada pela Rede Daora, IMELC e Prefeitura de São Paulo, investigando as tensões que atravessam o corpo feminino.">
+    <meta name="description" content="Exposição fotográfica virtual organizada pela Rede Daora, IMELC e Prefeitura de São Paulo.">
     
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Meddon&family=Manrope:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Swiper CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Meddon&family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
     
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Header Fixo -->
-    <header class="header">
-        <div class="header__logo">
-            <h1>FEMININO</h1>
+    <!-- Cursor Custom -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-follower" id="cursorFollower"></div>
+
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="loader__content">
+            <span class="loader__letter">F</span>
+            <span class="loader__letter">E</span>
+            <span class="loader__letter">M</span>
+            <span class="loader__letter">I</span>
+            <span class="loader__letter">N</span>
+            <span class="loader__letter">I</span>
+            <span class="loader__letter">N</span>
+            <span class="loader__letter">O</span>
         </div>
-        <nav class="header__nav">
-            <a href="#home" class="nav-link active">Início</a>
-            <a href="#works" class="nav-link">Galeria</a>
-            <a href="#about" class="nav-link">Sobre</a>
-            <a href="#contact" class="nav-link">Informações</a>
-        </nav>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <a href="#" class="header__logo">FEMININO</a>
+        <button class="menu-toggle" id="menuToggle">
+            <span class="menu-toggle__line"></span>
+            <span class="menu-toggle__line"></span>
+        </button>
     </header>
 
-    <!-- Menu Lateral -->
-    <nav class="sidebar" id="sidebar">
-        <div class="sidebar__header">
-            <span class="sidebar__title">Menu</span>
-            <button class="sidebar__close" id="sidebarClose">&times;</button>
+    <!-- Menu Fullscreen -->
+    <nav class="menu" id="menu">
+        <div class="menu__bg"></div>
+        <div class="menu__content">
+            <ul class="menu__list">
+                <li class="menu__item">
+                    <a href="#home" class="menu__link" data-index="0">
+                        <span class="menu__link-number">01</span>
+                        <span class="menu__link-text">Início</span>
+                    </a>
+                </li>
+                <li class="menu__item">
+                    <a href="#gallery" class="menu__link" data-index="1">
+                        <span class="menu__link-number">02</span>
+                        <span class="menu__link-text">Galeria</span>
+                    </a>
+                </li>
+                <li class="menu__item">
+                    <a href="#about" class="menu__link" data-index="2">
+                        <span class="menu__link-number">03</span>
+                        <span class="menu__link-text">Sobre</span>
+                    </a>
+                </li>
+                <li class="menu__item">
+                    <a href="#info" class="menu__link" data-index="3">
+                        <span class="menu__link-number">04</span>
+                        <span class="menu__link-text">Informações</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="menu__footer">
+                <span>Rede Daora</span>
+                <span>IMELC</span>
+                <span>Prefeitura de São Paulo</span>
+            </div>
         </div>
-        <ul class="sidebar__list">
-            <li><a href="#home">Início</a></li>
-            <li><a href="#works">Galeria</a></li>
-            <li><a href="#about">Sobre</a></li>
-            <li><a href="#contact">Informações</a></li>
-        </ul>
     </nav>
 
-    <!-- Menu Toggle -->
-    <button class="menu-toggle" id="menuToggle">
-        <span></span>
-        <span></span>
-        <span></span>
-    </button>
-
-    <!-- Conteúdo Principal com Scroll Horizontal -->
-    <main class="main-content">
-        <div class="swiper horizontal-swiper">
-            <div class="swiper-wrapper">
-                
-                <!-- Slide 1 - Hero -->
-                <section class="swiper-slide section section--hero" id="home">
-                    <div class="section__inner section__inner--center">
-                        <div class="hero__content hero__content--full">
-                            <span class="hero__label">Exposição Fotográfica</span>
-                            <h2 class="hero__title hero__title--stacked">
-                                <span class="hero__line">
-                                    <span class="hero__letter-decorative">F</span><span class="hero__letter-bold">eminino</span>
-                                </span>
-                                <span class="hero__line hero__line--subtitle">
-                                    <span class="hero__letter-decorative">C</span><span class="hero__letter-bold">arregar.</span>
-                                </span>
-                                <span class="hero__line hero__line--subtitle">
-                                    <span class="hero__letter-decorative">S</span><span class="hero__letter-bold">ustentar.</span>
-                                </span>
-                                <span class="hero__line hero__line--subtitle">
-                                    <span class="hero__letter-decorative">P</span><span class="hero__letter-bold">ermanecer</span>
-                                </span>
-                            </h2>
-                            <div class="hero__info">
-                                <span class="hero__date">24 de Abril</span>
-                                <span class="hero__separator">|</span>
-                                <span class="hero__venue">Casa de Cultura Butantã</span>
-                            </div>
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Section 1 - Hero -->
+        <section class="section section--hero" id="home">
+            <div class="section__inner">
+                <div class="hero">
+                    <div class="hero__label">
+                        <span>Exposição Fotográfica</span>
+                        <span class="hero__label-line"></span>
+                        <span>2024</span>
+                    </div>
+                    <h1 class="hero__title">
+                        <span class="hero__title-line">
+                            <span class="hero__title-decorative">F</span>eminino
+                        </span>
+                        <span class="hero__title-line hero__title-line--small">
+                            <span class="hero__title-decorative">C</span>arregar.
+                        </span>
+                        <span class="hero__title-line hero__title-line--small">
+                            <span class="hero__title-decorative">S</span>ustentar.
+                        </span>
+                        <span class="hero__title-line">
+                            <span class="hero__title-decorative">P</span>ermanecer
+                        </span>
+                    </h1>
+                    <div class="hero__info">
+                        <div class="hero__info-item">
+                            <span class="hero__info-label">Data</span>
+                            <span class="hero__info-value">24 de Abril</span>
+                        </div>
+                        <div class="hero__info-item">
+                            <span class="hero__info-label">Local</span>
+                            <span class="hero__info-value">Casa de Cultura Butantã</span>
                         </div>
                     </div>
-                </section>
-
-                <!-- Slide 2 - Gallery -->
-                <section class="swiper-slide section section--works" id="works">
-                    <div class="section__inner">
-                        <div class="works__header">
-                            <h2 class="section__title">
-                                <span class="handwritten">A Obra</span>
-                            </h2>
-                        </div>
-                        <div class="works__grid" id="worksGrid">
-                            <div class="work-card" data-page="1">
-                                <div class="work-card__image">
-                                    <img src="assets/img77.jpg" alt="Obra 01">
-                                </div>
-                                <h3 class="work-card__title">Obra 01</h3>
-                            </div>
-                            <div class="work-card" data-page="1">
-                                <div class="work-card__image">
-                                    <img src="assets/img89.jpg" alt="Obra 04">
-                                </div>
-                                <h3 class="work-card__title">Obra 04</h3>
-                            </div>
-                            <div class="work-card" data-page="1">
-                                <div class="work-card__image">
-                                    <img src="assets/img101.jpg" alt="Obra 07">
-                                </div>
-                                <h3 class="work-card__title">Obra 07</h3>
-                            </div>
-                            <div class="work-card" data-page="1">
-                                <div class="work-card__image">
-                                    <img src="assets/img113.jpg" alt="Obra 10">
-                                </div>
-                                <h3 class="work-card__title">Obra 10</h3>
-                            </div>
-                            <div class="work-card" data-page="2">
-                                <div class="work-card__image">
-                                    <img src="assets/img125.jpg" alt="Obra 13">
-                                </div>
-                                <h3 class="work-card__title">Obra 13</h3>
-                            </div>
-                            <div class="work-card" data-page="2">
-                                <div class="work-card__image">
-                                    <img src="assets/img133.jpg" alt="Obra 15">
-                                </div>
-                                <h3 class="work-card__title">Obra 15</h3>
-                            </div>
-                            <div class="work-card" data-page="2">
-                                <div class="work-card__image">
-                                    <img src="assets/img137.jpg" alt="Obra 16">
-                                </div>
-                                <h3 class="work-card__title">Obra 16</h3>
-                            </div>
-                            <div class="work-card" data-page="2">
-                                <div class="work-card__image">
-                                    <img src="assets/img81.jpg" alt="Obra 02">
-                                </div>
-                                <h3 class="work-card__title">Obra 02</h3>
-                            </div>
-                        </div>
-                        <div class="works__pagination">
-                            <button class="pagination__btn pagination__btn--active" data-page="1">1</button>
-                            <button class="pagination__btn" data-page="2">2</button>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Slide 3 - About -->
-                <section class="swiper-slide section section--about" id="about">
-                    <div class="section__inner">
-                        <div class="about__content">
-                            <h2 class="section__title">
-                                <span class="handwritten">Sobre a</span>
-                                <span class="bold">Exposição</span>
-                            </h2>
-                            <p class="about__text">
-                                O conjunto das obras se manifesta como uma cartografia das tensões que 
-                                atravessam o corpo, investigando a gravidade das expectativas sociais 
-                                sobre a identidade. A exposição explora a densidade de ser e estar no 
-                                mundo, onde o esforço de equilíbrio não é um ato passivo, mas uma 
-                                mecânica contínua de resistência.
-                            </p>
-                            <div class="about__credits">
-                                <div class="credit">
-                                    <span class="credit__label">Artista Educadora</span>
-                                    <span class="credit__name">Leticia Rodrigues</span>
-                                </div>
-                                <div class="credit">
-                                    <span class="credit__label">Expositoras</span>
-                                    <ul class="credit__list">
-                                        <li>Bianca Gatti</li>
-                                        <li>Kamilla Venâncio</li>
-                                        <li>Lizzy</li>
-                                        <li>Thamires Gusmão</li>
-                                        <li>Vanessa Rodrigues</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="about__image">
-                            <div class="image-placeholder image-placeholder--large">
-                                <img src="assets/img125.jpg" alt="Sobre a Exposição">
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Slide 4 - Info -->
-                <section class="swiper-slide section section--contact" id="contact">
-                    <div class="section__inner">
-                        <div class="contact__content">
-                            <h2 class="section__title">
-                                <span class="handwritten">Informações</span>
-                            </h2>
-                            <div class="contact__info">
-                                <div class="contact__item">
-                                    <span class="contact__label">Evento</span>
-                                    <span class="contact__value">RAP PORT - Rede Daora</span>
-                                </div>
-                                <div class="contact__item">
-                                    <span class="contact__label">Data</span>
-                                    <span class="contact__value">24 de Abril | 18h00</span>
-                                </div>
-                                <div class="contact__item">
-                                    <span class="contact__label">Local</span>
-                                    <span class="contact__value">Casa de Cultura Butantã</span>
-                                    <span class="contact__address">Av. Junta Mizumoto, 13 - Jardim Peri Peri, São Paulo - SP</span>
-                                </div>
-                                <div class="contact__item">
-                                    <span class="contact__label">Entrada</span>
-                                    <span class="contact__value contact__value--badge">Gratuita</span>
-                                </div>
-                            </div>
-                            <div class="contact__realization">
-                                <span class="contact__label">Realização</span>
-                                <div class="contact__logos">
-                                    <span>Rede Daora</span>
-                                    <span>IMELC</span>
-                                    <span>Prefeitura de São Paulo</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="contact__form">
-                            <div class="contact__image">
-                                <img src="assets/img137.jpg" alt="Exposição">
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
+                    <a href="#gallery" class="hero__scroll">
+                        <span>Explorar</span>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 5V19M12 19L5 12M12 19L19 12" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                    </a>
+                </div>
+                <div class="hero__image">
+                    <img src="assets/img77.jpg" alt="Exposição Feminino">
+                </div>
             </div>
-            
-            <!-- Scrollbar -->
-            <div class="swiper-scrollbar"></div>
-        </div>
+        </section>
+
+        <!-- Section 2 - Gallery -->
+        <section class="section section--gallery" id="gallery">
+            <div class="section__inner section__inner--column">
+                <div class="section__header">
+                    <h2 class="section__title">
+                        <span class="section__title-number">02</span>
+                        <span class="section__title-text">A Obra</span>
+                    </h2>
+                    <div class="gallery__filter">
+                        <button class="gallery__filter-btn active" data-filter="1">01</button>
+                        <button class="gallery__filter-btn" data-filter="2">02</button>
+                    </div>
+                </div>
+                <div class="gallery" id="galleryGrid">
+                    <!-- Page 1 -->
+                    <div class="gallery__item" data-page="1">
+                        <div class="gallery__item-image">
+                            <img src="assets/img77.jpg" alt="Obra 01">
+                        </div>
+                        <div class="gallery__item-info">
+                            <span class="gallery__item-number">01</span>
+                            <h3 class="gallery__item-title">Obra 01</h3>
+                        </div>
+                    </div>
+                    <div class="gallery__item" data-page="1">
+                        <div class="gallery__item-image">
+                            <img src="assets/img89.jpg" alt="Obra 04">
+                        </div>
+                        <div class="gallery__item-info">
+                            <span class="gallery__item-number">04</span>
+                            <h3 class="gallery__item-title">Obra 04</h3>
+                        </div>
+                    </div>
+                    <div class="gallery__item" data-page="1">
+                        <div class="gallery__item-image">
+                            <img src="assets/img101.jpg" alt="Obra 07">
+                        </div>
+                        <div class="gallery__item-info">
+                            <span class="gallery__item-number">07</span>
+                            <h3 class="gallery__item-title">Obra 07</h3>
+                        </div>
+                    </div>
+                    <div class="gallery__item" data-page="1">
+                        <div class="gallery__item-image">
+                            <img src="assets/img113.jpg" alt="Obra 10">
+                        </div>
+                        <div class="gallery__item-info">
+                            <span class="gallery__item-number">10</span>
+                            <h3 class="gallery__item-title">Obra 10</h3>
+                        </div>
+                    </div>
+                    <!-- Page 2 -->
+                    <div class="gallery__item hidden" data-page="2">
+                        <div class="gallery__item-image">
+                            <img src="assets/img125.jpg" alt="Obra 13">
+                        </div>
+                        <div class="gallery__item-info">
+                            <span class="gallery__item-number">13</span>
+                            <h3 class="gallery__item-title">Obra 13</h3>
+                        </div>
+                    </div>
+                    <div class="gallery__item hidden" data-page="2">
+                        <div class="gallery__item-image">
+                            <img src="assets/img133.jpg" alt="Obra 15">
+                        </div>
+                        <div class="gallery__item-info">
+                            <span class="gallery__item-number">15</span>
+                            <h3 class="gallery__item-title">Obra 15</h3>
+                        </div>
+                    </div>
+                    <div class="gallery__item hidden" data-page="2">
+                        <div class="gallery__item-image">
+                            <img src="assets/img137.jpg" alt="Obra 16">
+                        </div>
+                        <div class="gallery__item-info">
+                            <span class="gallery__item-number">16</span>
+                            <h3 class="gallery__item-title">Obra 16</h3>
+                        </div>
+                    </div>
+                    <div class="gallery__item hidden" data-page="2">
+                        <div class="gallery__item-image">
+                            <img src="assets/img81.jpg" alt="Obra 02">
+                        </div>
+                        <div class="gallery__item-info">
+                            <span class="gallery__item-number">02</span>
+                            <h3 class="gallery__item-title">Obra 02</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3 - About -->
+        <section class="section section--about" id="about">
+            <div class="section__inner">
+                <div class="about__content">
+                    <div class="section__header">
+                        <h2 class="section__title">
+                            <span class="section__title-number">03</span>
+                            <span class="section__title-text">Sobre a Exposição</span>
+                        </h2>
+                    </div>
+                    <p class="about__text">
+                        O conjunto das obras se manifesta como uma cartografia das tensões que 
+                        atravessam o corpo, investigando a gravidade das expectativas sociais 
+                        sobre a identidade. A exposição explora a densidade de ser e estar no 
+                        mundo, onde o esforço de equilíbrio não é um ato passivo, mas uma 
+                        mecânica contínua de resistência.
+                    </p>
+                    <div class="about__credits">
+                        <div class="credit">
+                            <span class="credit__label">Artista Educadora</span>
+                            <span class="credit__name">Leticia Rodrigues</span>
+                        </div>
+                        <div class="credit">
+                            <span class="credit__label">Expositoras</span>
+                            <ul class="credit__list">
+                                <li>Bianca Gatti</li>
+                                <li>Kamilla Venâncio</li>
+                                <li>Lizzy</li>
+                                <li>Thamires Gusmão</li>
+                                <li>Vanessa Rodrigues</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="about__image">
+                    <img src="assets/img125.jpg" alt="Sobre a Exposição">
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4 - Info -->
+        <section class="section section--info" id="info">
+            <div class="section__inner section__inner--column">
+                <div class="section__header">
+                    <h2 class="section__title">
+                        <span class="section__title-number">04</span>
+                        <span class="section__title-text">Informações</span>
+                    </h2>
+                </div>
+                <div class="info__grid">
+                    <div class="info__card">
+                        <span class="info__card-label">Evento</span>
+                        <span class="info__card-value">RAP PORT - Rede Daora</span>
+                    </div>
+                    <div class="info__card">
+                        <span class="info__card-label">Data & Horário</span>
+                        <span class="info__card-value">24 de Abril | 18h00</span>
+                    </div>
+                    <div class="info__card">
+                        <span class="info__card-label">Local</span>
+                        <span class="info__card-value">Casa de Cultura Butantã</span>
+                        <span class="info__card-address">Av. Junta Mizumoto, 13 - Jardim Peri Peri, São Paulo - SP</span>
+                    </div>
+                    <div class="info__card info__card--highlight">
+                        <span class="info__card-label">Entrada</span>
+                        <span class="info__card-value">Gratuita</span>
+                    </div>
+                </div>
+                <div class="info__realization">
+                    <span class="info__realization-label">Realização</span>
+                    <div class="info__realization-logos">
+                        <span>Rede Daora</span>
+                        <span>IMELC</span>
+                        <span>Prefeitura de São Paulo</span>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <!-- Footer -->
     <footer class="footer">
-        <div class="footer__content">
-            <span class="footer__copyright">Rede Daora, IMELC e Prefeitura de São Paulo</span>
-            <span class="footer__design">Feminino: Carregar. Sustentar. Permanecer. - Produzido na Oficina de Programação Web Express com IA</span>
-        </div>
+        <span class="footer__left">© 2024 Rede Daora</span>
+        <span class="footer__center">Feminino: Carregar. Sustentar. Permanecer.</span>
+        <span class="footer__right">IMELC & Prefeitura de São Paulo</span>
     </footer>
 
-    <!-- Swiper JS -->
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script src="app.js"></script>
 </body>
 </html>
